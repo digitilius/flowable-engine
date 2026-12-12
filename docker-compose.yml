@@ -1,0 +1,40 @@
+# Локальный запуск: PostgreSQL движка и (по желанию) сам сервис.
+#   docker compose up -d postgres          # только БД, приложение — ./gradlew bootRun
+#   docker compose up -d --build           # БД и сервис в контейнерах
+# Порт БД на хосте 5437: 5432–5436 заняты другими базами на машине разработчика.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: flowable
+      POSTGRES_USER: flowable
+      POSTGRES_PASSWORD: ${ENGINE_DB_PASSWORD:-flowable}
+    ports:
+      - "127.0.0.1:5437:5432"
+    volumes:
+      - engine-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowable -d flowable"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  engine:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENGINE_DB_URL: jdbc:postgresql://postgres:5432/flowable
+      ENGINE_DB_USER: flowable
+      ENGINE_DB_PASSWORD: ${ENGINE_DB_PASSWORD:-flowable}
+      ENGINE_APP_USER: ${ENGINE_APP_USER:-app}
+      ENGINE_APP_PASSWORD: ${ENGINE_APP_PASSWORD:-app-dev-password}
+      ENGINE_ADMIN_USER: ${ENGINE_ADMIN_USER:-admin}
+      ENGINE_ADMIN_PASSWORD: ${ENGINE_ADMIN_PASSWORD:-admin-dev-password}
+    ports:
+      # REST наружу не публикуем: только localhost для разработки.
+      - "127.0.0.1:${ENGINE_PORT:-8085}:8080"
+
+volumes:
+  engine-pgdata:
