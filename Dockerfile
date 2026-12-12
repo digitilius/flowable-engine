@@ -11,6 +11,7 @@ FROM eclipse-temurin:21-jre
 RUN useradd --system --uid 10001 --create-home engine
 WORKDIR /app
 COPY --from=build /src/build/libs/flowable-engine-*.jar /app/app.jar
+COPY LICENSE NOTICE /app/licenses/
 USER engine
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
 EXPOSE 8080

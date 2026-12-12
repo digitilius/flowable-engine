@@ -6,8 +6,6 @@
 
 Дизайн и бриф: [digitilius/editorial-lab](https://github.com/digitilius/editorial-lab), [бриф сервиса движка](https://github.com/digitilius/editorial-lab/blob/main/docs/architecture/addons/flowable-engine.md).
 
-Лицензия: Apache 2.0.
-
 ## Что внутри
 
 - Spring Boot 4.0.10 (Java 21) и Flowable OSS 8.0.0: стандартный `flowable-spring-boot-starter-process-rest` (процессный REST и external worker REST). CMMN, DMN, Event Registry и встроенный IDM не подключены, таблиц `ACT_ID_*` нет.
@@ -57,3 +55,16 @@ CI (`.github/workflows/ci.yml`): на каждый PR — сборка, тест
 - тег версии из `gradle.properties` (`version=`) — только если такого тега ещё нет: опубликованную версию не перезаписываем. Для релиза поднять `version` отдельным коммитом.
 
 `latest` не публикуется; хозяин указывает в compose фиксированную версию образа.
+
+## Лицензия
+
+Apache-2.0, см. [LICENSE](LICENSE) и [NOTICE](NOTICE). Правообладатель: Copyright 2026 Stanislav Makarov and contributors.
+
+Каждый исходный файл (Java и `*.gradle.kts`) начинается с двухстрочного SPDX-заголовка:
+
+```
+// Copyright 2026 Stanislav Makarov and contributors
+// SPDX-License-Identifier: Apache-2.0
+```
+
+Заголовки проверяет Spotless: `./gradlew build` падает, если заголовка нет. Проставить заголовки: `./gradlew spotlessApply`. Файлы `LICENSE` и `NOTICE` лежат в образе в `/app/licenses/`.

@@ -1,3 +1,5 @@
+// Copyright 2026 Stanislav Makarov and contributors
+// SPDX-License-Identifier: Apache-2.0
 package com.digitilius.flowable;
 
 import static org.assertj.core.api.Assertions.assertThat;
