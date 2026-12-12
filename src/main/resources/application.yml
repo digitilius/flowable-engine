@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: flowable-engine
+  datasource:
+    url: ${ENGINE_DB_URL:jdbc:postgresql://localhost:5437/flowable}
+    username: ${ENGINE_DB_USER:flowable}
+    password: ${ENGINE_DB_PASSWORD:flowable}
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+flowable:
+  # Схему Flowable создаёт и обновляет сам движок при старте.
+  database-schema-update: true
+  # Уровень истории: audit (решено 2026-12-08), настраивается.
+  history-level: ${ENGINE_HISTORY_LEVEL:audit}
+  # Async job executor внутри сервиса: таймеры, async-шаги, external worker jobs. В MVP один инстанс.
+  async-executor-activate: true
+  # BPMN деплоит хозяин через REST, автодеплоя из classpath нет.
+  check-process-definitions: false
+  # Только BPMN. Встроенный IDM Flowable не используем (пользователей и группы хранит хозяин),
+  # Event Registry не нужен.
+  idm:
+    enabled: false
+  eventregistry:
+    enabled: false
+
+engine:
+  security:
+    app:
+      username: ${ENGINE_APP_USER:app}
+      password: ${ENGINE_APP_PASSWORD}
+    admin:
+      username: ${ENGINE_ADMIN_USER:admin}
+      password: ${ENGINE_ADMIN_PASSWORD}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
