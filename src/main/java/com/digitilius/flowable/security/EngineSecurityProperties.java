@@ -7,8 +7,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * Две служебные учётные записи REST: приложение-хозяин и администратор.
- * Пароли берутся из секретов окружения; значений по умолчанию нет — без них сервис не стартует.
+ * Two service REST accounts: the host application and the administrator.
+ * Passwords come from environment secrets; there are no defaults, and the service does not start without them.
  */
 @Validated
 @ConfigurationProperties("engine.security")

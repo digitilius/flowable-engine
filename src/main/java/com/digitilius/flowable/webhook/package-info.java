@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * Точка расширения под вебхуки (issue #2): глобальный FlowableEventListener, подпись HMAC-SHA256,
- * доставка at-least-once. В скелете пакет пуст намеренно.
+ * Extension point for webhooks (issue #2): a global FlowableEventListener, HMAC-SHA256 signatures,
+ * at-least-once delivery. The package is intentionally empty in the skeleton.
  */
 package com.digitilius.flowable.webhook;

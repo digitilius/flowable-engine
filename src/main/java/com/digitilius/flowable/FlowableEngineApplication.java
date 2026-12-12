@@ -7,8 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 /**
- * Внешний движок процессов Digitilius: Spring Boot + стандартный Flowable REST-стартер.
- * Предметной области хозяина здесь нет.
+ * External Digitilius process engine: Spring Boot + the standard Flowable REST starter.
+ * The host application's domain is not present here.
  */
 @SpringBootApplication
 @ConfigurationPropertiesScan

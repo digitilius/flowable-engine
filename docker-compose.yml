@@ -1,7 +1,7 @@
-# Локальный запуск: PostgreSQL движка и (по желанию) сам сервис.
-#   docker compose up -d postgres          # только БД, приложение — ./gradlew bootRun
-#   docker compose up -d --build           # БД и сервис в контейнерах
-# Порт БД на хосте 5437: 5432–5436 заняты другими базами на машине разработчика.
+# Local run: the engine's PostgreSQL and (optionally) the service itself.
+#   docker compose up -d postgres          # database only, the app via ./gradlew bootRun
+#   docker compose up -d --build           # database and service in containers
+# Host DB port is 5437: 5432–5436 are taken by other databases on the developer's machine.
 services:
   postgres:
     image: postgres:17
@@ -33,7 +33,7 @@ services:
       ENGINE_ADMIN_USER: ${ENGINE_ADMIN_USER:-admin}
       ENGINE_ADMIN_PASSWORD: ${ENGINE_ADMIN_PASSWORD:-admin-dev-password}
     ports:
-      # REST наружу не публикуем: только localhost для разработки.
+      # REST is not exposed publicly: localhost only, for development.
       - "127.0.0.1:${ENGINE_PORT:-8085}:8080"
 
 volumes:

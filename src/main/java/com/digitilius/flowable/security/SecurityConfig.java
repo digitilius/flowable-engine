@@ -16,8 +16,8 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * HTTP Basic с двумя учётками (APP, ADMIN). Здоровье сервиса открыто для проб оркестратора,
- * остальное закрыто. Раздел управления Flowable (jobs, retry, свойства движка) — только ADMIN.
+ * HTTP Basic with two accounts (APP, ADMIN). Service health is open for orchestrator probes,
+ * everything else is protected. The Flowable management API (jobs, retry, engine properties) is ADMIN only.
  */
 @Configuration
 public class SecurityConfig {

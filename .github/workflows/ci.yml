@@ -30,7 +30,7 @@ jobs:
           path: build/reports/tests
 
   smoke-postgres:
-    # Сервис стартует на настоящем PostgreSQL, здоровье отвечает, REST закрыт.
+    # The service starts against a real PostgreSQL, health responds, REST is protected.
     needs: build
     runs-on: ubuntu-latest
     services:
@@ -72,7 +72,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -u admin:ci-admin-password http://localhost:8080/process-api/management/jobs)" = "200"
 
   image:
-    # PR: образ только собирается. main: образ ещё и публикуется в GHCR.
+    # PR: the image is only built. main: the image is also published to GHCR.
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -98,7 +98,7 @@ jobs:
         id: exists
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          # Тег версии неизменяемый: уже опубликованную версию не перезаписываем.
+          # The version tag is immutable: an already published version is never overwritten.
           if docker manifest inspect "$IMAGE:${{ steps.meta.outputs.version }}" > /dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else

@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.digitilius"
-// version берётся из gradle.properties
+// version comes from gradle.properties
 
 val flowableVersion = providers.gradleProperty("flowableVersion").get()
 
@@ -18,8 +18,8 @@ repositories {
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
 
-    // Только BPMN-движок: process-rest тянет flowable-rest (process REST + external job REST).
-    // Встроенный IDM Flowable не используем: пользователей и группы движок не хранит.
+    // BPMN engine only: process-rest pulls in flowable-rest (process REST + external job REST).
+    // Flowable's built-in IDM is not used: the engine does not store users and groups.
     implementation("org.flowable:flowable-spring-boot-starter-process-rest:$flowableVersion") {
         exclude(group = "org.flowable", module = "flowable-idm-rest")
     }
@@ -39,14 +39,14 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
-    enabled = false // собираем только исполняемый bootJar
+    enabled = false // only the executable bootJar is built
 }
 
 tasks.test {
     useJUnitPlatform()
 }
 
-// Заголовки лицензии: только проверка заголовка, код не форматируем.
+// License headers: check the header only, do not format the code.
 val licenseHeader = """
     // Copyright 2026 Stanislav Makarov and contributors
     // SPDX-License-Identifier: Apache-2.0
@@ -54,9 +54,9 @@ val licenseHeader = """
     """.trimIndent()
 
 spotless {
-    // Общий формат, а не java {}: java {} не проверяет package-info.java.
-    // Файлы package-info.java проверяют отдельные задачи ниже: общий шаг лицензии
-    // заменяет их ведущий javadoc.
+    // Generic format rather than java {}: java {} does not check package-info.java.
+    // package-info.java files are checked by the separate tasks below: the generic license step
+    // replaces their leading javadoc.
     format("java") {
         target("src/main/java/**/*.java", "src/test/java/**/*.java")
         targetExclude("**/package-info.java")
@@ -68,7 +68,7 @@ spotless {
     }
 }
 
-// package-info.java: заголовок ставится перед javadoc пакета.
+// package-info.java: the header is placed before the package javadoc.
 val packageInfoFiles = fileTree("src") { include("**/package-info.java") }
 val packageInfoHeader = licenseHeader.trimEnd() + "\n\n"
 
@@ -81,7 +81,7 @@ fun stripPackageInfoHeader(text: String): String {
 }
 
 val spotlessPackageInfoApply = tasks.register("spotlessPackageInfoApply") {
-    description = "Ставит заголовок лицензии в package-info.java"
+    description = "Adds the license header to package-info.java"
     val files = packageInfoFiles
     val header = packageInfoHeader
     doLast {
@@ -93,13 +93,13 @@ val spotlessPackageInfoApply = tasks.register("spotlessPackageInfoApply") {
 }
 
 val spotlessPackageInfoCheck = tasks.register("spotlessPackageInfoCheck") {
-    description = "Проверяет заголовок лицензии в package-info.java"
+    description = "Checks the license header in package-info.java"
     val files = packageInfoFiles
     val header = packageInfoHeader
     doLast {
         val bad = files.filter { !it.readText().startsWith(header) }
         if (!bad.isEmpty()) {
-            throw GradleException("Нет заголовка лицензии: " + bad.joinToString { it.path } + ". Запустите ./gradlew spotlessApply")
+            throw GradleException("Missing license header: " + bad.joinToString { it.path } + ". Run ./gradlew spotlessApply")
         }
     }
 }

@@ -11,16 +11,16 @@ server:
   shutdown: graceful
 
 flowable:
-  # Схему Flowable создаёт и обновляет сам движок при старте.
+  # The Flowable schema is created and updated by the engine itself on startup.
   database-schema-update: true
-  # Уровень истории: audit (решено 2026-12-08), настраивается.
+  # History level: audit (decided 2026-12-08), configurable.
   history-level: ${ENGINE_HISTORY_LEVEL:audit}
-  # Async job executor внутри сервиса: таймеры, async-шаги, external worker jobs. В MVP один инстанс.
+  # Async job executor inside the service: timers, async steps, external worker jobs. A single instance in the MVP.
   async-executor-activate: true
-  # BPMN деплоит хозяин через REST, автодеплоя из classpath нет.
+  # The host deploys BPMN via REST; there is no auto-deployment from the classpath.
   check-process-definitions: false
-  # Только BPMN. Встроенный IDM Flowable не используем (пользователей и группы хранит хозяин),
-  # Event Registry не нужен.
+  # BPMN only. Flowable's built-in IDM is not used (the host stores users and groups),
+  # Event Registry is not needed.
   idm:
     enabled: false
   eventregistry:
