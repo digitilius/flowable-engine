@@ -1,70 +1,97 @@
+[Русский](README.ru.md)
+
 # flowable-engine
 
-Внешний движок процессов Digitilius — отдельный сервис. Наша сборка, а не форк: Spring Boot 4 (Java 21) со стандартным Flowable OSS 8 REST-стартером, свой Docker-образ и своя база PostgreSQL. Глобальный слушатель событий Flowable шлёт вебхуки хосту о создании, назначении и завершении задач; служебные шаги хост забирает как external worker. Движок ничего не знает о предметной области хост-приложения; REST закрыт учётными записями приложения и администраторов.
+The external Digitilius process engine, a standalone service. It is our own build rather than a fork: Spring Boot 4 (Java 21) with the standard Flowable OSS 8 REST starter, its own Docker image and its own PostgreSQL database. The host drives processes through Flowable's native REST API and picks up service steps as an external worker. The engine knows nothing about the domain of the host application; REST is protected by an application account and an administrator account.
 
-Образ публикуется в GHCR: `ghcr.io/digitilius/flowable-engine`, версии фиксированы.
+The image is published to GHCR: `ghcr.io/digitilius/flowable-engine`, and versions are immutable.
 
-Дизайн и бриф: [digitilius/editorial-lab](https://github.com/digitilius/editorial-lab), [бриф сервиса движка](https://github.com/digitilius/editorial-lab/blob/main/docs/architecture/addons/flowable-engine.md).
+Changes by version: [CHANGELOG.md](CHANGELOG.md).
 
-## Что внутри
+Design and brief: [digitilius/editorial-lab](https://github.com/digitilius/editorial-lab), [engine service brief](https://github.com/digitilius/editorial-lab/blob/main/docs/architecture/addons/flowable-engine.md).
 
-- Spring Boot 4.0.10 (Java 21) и Flowable OSS 8.0.0: стандартный `flowable-spring-boot-starter-process-rest` (процессный REST и external worker REST). CMMN, DMN, Event Registry и встроенный IDM не подключены, таблиц `ACT_ID_*` нет.
-- Хранилище: PostgreSQL, схему создаёт и обновляет сам Flowable при старте. История: `audit`.
-- Async job executor внутри сервиса, в MVP один инстанс.
-- REST закрыт HTTP Basic: учётка приложения (`APP`) и администратора (`ADMIN`). Раздел `/process-api/management/**` (jobs, retry, свойства движка) только для `ADMIN`. Пароли из окружения, значений по умолчанию нет.
-- Здоровье: `GET /actuator/health` (открыт для проб), `/actuator/health/liveness`, `/actuator/health/readiness`.
-- Вебхуки и REST-контракт для ядра: issue #2, пакет `com.digitilius.flowable.webhook` пока пуст.
+## What's inside
 
-## Запуск локально
+- Spring Boot 4.0.10 (Java 21) and Flowable OSS 8.0.0: the standard `flowable-spring-boot-starter-process-rest` (process REST `/process-api` and external worker REST `/external-job-api`).
+- **BPMN only.** CMMN, DMN and Event Registry are not included.
+- **No built-in Flowable IDM**: the host stores users and groups, and there are no `ACT_ID_*` tables.
+- **No domain logic**: the engine knows nothing about the content of the host application and does not deploy BPMN on its own; the host uploads process definitions via REST.
+- Storage: PostgreSQL; Flowable itself creates and updates the schema on startup. History level: `audit`.
+- Async job executor inside the service; a single instance in the MVP.
+- Health: `GET /actuator/health` (open for probes), `/actuator/health/liveness`, `/actuator/health/readiness`.
 
-Нужны Java 21 и Docker.
+**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, delivery with retries) arrive in step 1.7; see [issue #2](https://github.com/digitilius/flowable-engine/issues/2). For now the `com.digitilius.flowable.webhook` package is empty.
+
+## Running locally
+
+Java 21 and Docker are required.
+
+**Database in a container, service via Gradle** (service on `localhost:8080`):
 
 ```bash
-docker compose up -d postgres            # PostgreSQL на localhost:5437 (5432–5436 заняты на машине разработчика)
+docker compose up -d postgres            # PostgreSQL on 127.0.0.1:5437 (5432–5436 are taken on the developer's machine)
 export ENGINE_APP_PASSWORD=app-dev-password ENGINE_ADMIN_PASSWORD=admin-dev-password
-./gradlew bootRun                        # сервис на localhost:8080
+./gradlew bootRun
 curl localhost:8080/actuator/health
 curl -u app:app-dev-password localhost:8080/process-api/repository/deployments
 ```
 
-Всё в контейнерах (сервис на `localhost:8085`, значения из `.env.example`):
+Without `ENGINE_APP_PASSWORD` and `ENGINE_ADMIN_PASSWORD` the service does not start. `bootRun` does not read `.env`.
+
+**Everything in containers** (service on `127.0.0.1:8085`, values from `.env.example`):
 
 ```bash
 cp .env.example .env
 docker compose up -d --build
+curl localhost:8085/actuator/health
 ```
 
-Тесты (`./gradlew build`) идут на H2 в памяти, Docker не нужен.
+Tests (`./gradlew build`) run on in-memory H2; Docker is not needed.
 
-### Конфигурация (переменные окружения)
+### Configuration (environment variables)
 
-| Переменная | По умолчанию | Назначение |
+| Variable | Default | Purpose |
 |---|---|---|
-| `ENGINE_DB_URL` | `jdbc:postgresql://localhost:5437/flowable` | JDBC-адрес БД движка |
-| `ENGINE_DB_USER` / `ENGINE_DB_PASSWORD` | `flowable` / `flowable` | учётка БД |
-| `ENGINE_APP_USER` / `ENGINE_APP_PASSWORD` | `app` / обязателен | REST-учётка хост-приложения |
-| `ENGINE_ADMIN_USER` / `ENGINE_ADMIN_PASSWORD` | `admin` / обязателен | REST-учётка администратора |
-| `ENGINE_HISTORY_LEVEL` | `audit` | уровень истории Flowable |
-| `PORT` | `8080` | порт сервиса |
+| `ENGINE_DB_URL` | `jdbc:postgresql://localhost:5437/flowable` | JDBC URL of the engine database |
+| `ENGINE_DB_USER` / `ENGINE_DB_PASSWORD` | `flowable` / `flowable` | database account |
+| `ENGINE_APP_USER` / `ENGINE_APP_PASSWORD` | `app` / required | REST account of the host application |
+| `ENGINE_ADMIN_USER` / `ENGINE_ADMIN_PASSWORD` | `admin` / required | REST account of the administrator |
+| `ENGINE_HISTORY_LEVEL` | `audit` | Flowable history level |
+| `PORT` | `8080` | HTTP port of the service (inside the container) |
+| `ENGINE_PORT` | `8085` | docker compose only: service port on `127.0.0.1` |
 
-## Публикация образа
+## Accounts and access
 
-CI (`.github/workflows/ci.yml`): на каждый PR — сборка, тесты, смоук на настоящем PostgreSQL и сборка образа без публикации. На push в `main` образ публикуется в `ghcr.io/digitilius/flowable-engine` токеном `GITHUB_TOKEN` (`packages: write`):
+REST is protected with HTTP Basic; sessions are not used. There are two accounts:
 
-- тег `sha-<7 символов коммита>` — каждый раз;
-- тег версии из `gradle.properties` (`version=`) — только если такого тега ещё нет: опубликованную версию не перезаписываем. Для релиза поднять `version` отдельным коммитом.
+| Path | No credentials | `APP` | `ADMIN` |
+|---|---|---|---|
+| `/actuator/health`, `/actuator/health/**` | open | open | open |
+| `/process-api/**`, `/external-job-api/**` | 401 | yes | yes |
+| `/process-api/management/**` (jobs, retry, engine properties) | 401 | 403 | yes |
+| everything else | 401 | denied | denied |
 
-`latest` не публикуется; хост указывает в compose фиксированную версию образа.
+Passwords are set only through the environment; there are no defaults.
 
-## Лицензия
+## Image publishing
 
-Apache-2.0, см. [LICENSE](LICENSE) и [NOTICE](NOTICE). Правообладатель: Copyright 2026 Stanislav Makarov and contributors.
+CI (`.github/workflows/ci.yml`): every PR runs the build, the tests, a smoke test on real PostgreSQL, and builds the image without publishing it. On push to `main` the image is published to `ghcr.io/digitilius/flowable-engine` with the `GITHUB_TOKEN` token (`packages: write`):
 
-Каждый исходный файл (Java и `*.gradle.kts`) начинается с двухстрочного SPDX-заголовка:
+- the `sha-<7 characters of the commit>` tag, every time;
+- the version tag from `gradle.properties` (`version=`), only if that tag does not exist yet: a published version is never overwritten. For a release, bump `version` in a separate commit.
+
+`latest` is not published; the host pins a fixed image version in compose.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright holder: Copyright 2026 Stanislav Makarov and contributors.
+
+Every source file (Java and `*.gradle.kts`) starts with a two-line SPDX header:
 
 ```
 // Copyright 2026 Stanislav Makarov and contributors
 // SPDX-License-Identifier: Apache-2.0
 ```
 
-Заголовки проверяет Spotless: `./gradlew build` падает, если заголовка нет. Проставить заголовки: `./gradlew spotlessApply`. Файлы `LICENSE` и `NOTICE` лежат в образе в `/app/licenses/`.
+Spotless checks the headers: `./gradlew build` fails if a header is missing. To add the headers, run `./gradlew spotlessApply`. The `LICENSE` and `NOTICE` files are included in the image at `/app/licenses/`.
+
