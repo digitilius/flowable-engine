@@ -19,7 +19,9 @@ flowable:
   async-executor-activate: true
   # The host deploys BPMN via REST; there is no auto-deployment from the classpath.
   check-process-definitions: false
-  # BPMN only. Flowable's built-in IDM is not used (the host stores users and groups),
+  cmmn:
+    deploy-resources: false
+  # Flowable's built-in IDM is not used (the host stores users and groups),
   # Event Registry is not needed.
   idm:
     enabled: false

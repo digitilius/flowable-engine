@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"
+             xmlns:flowable="http://flowable.org/cmmn"
+             xmlns:cmmndi="http://www.omg.org/spec/CMMN/20151109/CMMNDI"
+             xmlns:cmmndc="http://www.omg.org/spec/CMMN/20151109/DC"
+             targetNamespace="http://digitilius.com/test">
+  <case id="cmmnSmoke" name="CMMN Smoke Test">
+    <casePlanModel id="casePlanModel1" name="Case plan">
+      <planItem id="planItemStage" name="Stage" definitionRef="stage1"/>
+      <planItem id="planItemMilestone" name="Milestone" definitionRef="milestone1"/>
+      <stage id="stage1" name="Work stage">
+        <planItem id="planItemTask" name="Task" definitionRef="humanTask1"/>
+        <humanTask id="humanTask1" name="Human work" flowable:candidateUsers="app"/>
+      </stage>
+      <milestone id="milestone1" name="Milestone reached"/>
+    </casePlanModel>
+  </case>
+  <cmmndi:CMMNDI>
+    <cmmndi:CMMNDiagram id="CMMNDiagram_cmmnSmoke">
+      <cmmndi:Size width="600" height="400"/>
+      <cmmndi:CMMNShape id="CMMNShape_casePlanModel1" cmmnElementRef="casePlanModel1">
+        <cmmndc:Bounds x="80" y="40" width="480" height="320"/>
+        <cmmndi:CMMNLabel/>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_stage1" cmmnElementRef="stage1">
+        <cmmndc:Bounds x="120" y="80" width="200" height="120"/>
+        <cmmndi:CMMNLabel/>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_humanTask1" cmmnElementRef="humanTask1">
+        <cmmndc:Bounds x="150" y="110" width="140" height="60"/>
+        <cmmndi:CMMNLabel/>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_milestone1" cmmnElementRef="milestone1">
+        <cmmndc:Bounds x="380" y="120" width="100" height="40"/>
+        <cmmndi:CMMNLabel/>
+      </cmmndi:CMMNShape>
+    </cmmndi:CMMNDiagram>
+  </cmmndi:CMMNDI>
+</definitions>
