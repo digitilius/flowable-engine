@@ -51,9 +51,17 @@ public class SecurityConfig {
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
-                        .requestMatchers("/process-api/management/**", "/dmn-api/management/**")
+                        .requestMatchers(
+                                "/process-api/management/**",
+                                "/dmn-api/management/**",
+                                "/cmmn-api/cmmn-management/**",
+                                "/cmmn-api/management/**")
                         .hasRole(ROLE_ADMIN)
-                        .requestMatchers("/process-api/**", "/external-job-api/**", "/dmn-api/**")
+                        .requestMatchers(
+                                "/process-api/**",
+                                "/external-job-api/**",
+                                "/dmn-api/**",
+                                "/cmmn-api/**")
                         .hasAnyRole(ROLE_APP, ROLE_ADMIN)
                         .anyRequest().denyAll());
         return http.build();
