@@ -12,8 +12,14 @@ Design and brief: [digitilius/editorial-lab](https://github.com/digitilius/edito
 
 ## What's inside
 
-- Spring Boot 4.0.10 (Java 21) and Flowable OSS 8.0.0: the standard `flowable-spring-boot-starter-process-rest` (process REST `/process-api` and external worker REST `/external-job-api`).
-- **BPMN only.** CMMN, DMN and Event Registry are not included.
+- Spring Boot 4.0.10 (Java 21) and Flowable OSS 8.0.0: `flowable-spring-boot-starter-process-rest` (process REST `/process-api` and external worker REST `/external-job-api`) and `flowable-spring-boot-starter-dmn-rest` (DMN REST `/dmn-api`).
+- **BPMN and DMN.** CMMN and Event Registry are not included. DMN decision tables must be [DMN 1.3](https://www.omg.org/spec/DMN/1.3/); deploy one `.dmn` file per request with `POST /dmn-api/dmn-repository/deployments` (multipart `file` field). List deployed decisions:
+
+```bash
+curl -u app:$ENGINE_APP_PASSWORD localhost:8080/dmn-api/dmn-repository/decisions
+```
+
+(Same HTTP Basic credentials as `/process-api`.)
 - **No built-in Flowable IDM**: the host stores users and groups, and there are no `ACT_ID_*` tables.
 - **No domain logic**: the engine knows nothing about the content of the host application and does not deploy BPMN on its own; the host uploads process definitions via REST.
 - Storage: PostgreSQL; Flowable itself creates and updates the schema on startup. History level: `audit`.
@@ -67,8 +73,8 @@ REST is protected with HTTP Basic; sessions are not used. There are two accounts
 | Path | No credentials | `APP` | `ADMIN` |
 |---|---|---|---|
 | `/actuator/health`, `/actuator/health/**` | open | open | open |
-| `/process-api/**`, `/external-job-api/**` | 401 | yes | yes |
-| `/process-api/management/**` (jobs, retry, engine properties) | 401 | 403 | yes |
+| `/process-api/**`, `/external-job-api/**`, `/dmn-api/**` | 401 | yes | yes |
+| `/process-api/management/**`, `/dmn-api/management/**` (jobs, retry, engine properties) | 401 | 403 | yes |
 | everything else | 401 | denied | denied |
 
 Passwords are set only through the environment; there are no defaults.

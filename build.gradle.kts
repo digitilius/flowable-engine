@@ -18,11 +18,14 @@ repositories {
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
 
-    // BPMN engine only: process-rest pulls in flowable-rest (process REST + external job REST).
+    // BPMN + DMN: process-rest and dmn-rest pull in flowable-rest servlets (/process-api, /dmn-api, external job REST).
     // Flowable's built-in IDM is not used: the engine does not store users and groups.
     implementation("org.flowable:flowable-spring-boot-starter-process-rest:$flowableVersion") {
         exclude(group = "org.flowable", module = "flowable-idm-rest")
     }
+    implementation("org.flowable:flowable-spring-boot-starter-dmn-rest:$flowableVersion")
+    // Required when process-rest and dmn-rest are combined: DMN runs as a process-engine configurator.
+    implementation("org.flowable:flowable-dmn-spring-configurator:$flowableVersion")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-validation")
