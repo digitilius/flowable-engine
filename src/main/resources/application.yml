@@ -36,6 +36,15 @@ engine:
     admin:
       username: ${ENGINE_ADMIN_USER:admin}
       password: ${ENGINE_ADMIN_PASSWORD}
+  webhook:
+    # Blank by default: the engine starts without outbound webhooks until the host URL is set.
+    url: ${ENGINE_WEBHOOK_URL:}
+    secret: ${ENGINE_WEBHOOK_SECRET:}
+    retry:
+      # Five retries with increasing pauses (issue brief); override with ENGINE_WEBHOOK_RETRY_DELAYS (comma-separated).
+      delays: ${ENGINE_WEBHOOK_RETRY_DELAYS:1s,5s,30s,2m,10m}
+    retention:
+      delivered: ${ENGINE_WEBHOOK_RETENTION_DELIVERED:P7D}
 
 management:
   endpoints:
