@@ -32,6 +32,11 @@ services:
       ENGINE_APP_PASSWORD: ${ENGINE_APP_PASSWORD:-app-dev-password}
       ENGINE_ADMIN_USER: ${ENGINE_ADMIN_USER:-admin}
       ENGINE_ADMIN_PASSWORD: ${ENGINE_ADMIN_PASSWORD:-admin-dev-password}
+      # Outgoing webhooks to the host (optional; blank = disabled). No real secrets in compose defaults.
+      ENGINE_WEBHOOK_URL: ${ENGINE_WEBHOOK_URL:-}
+      ENGINE_WEBHOOK_SECRET: ${ENGINE_WEBHOOK_SECRET:-}
+      ENGINE_WEBHOOK_RETRY_DELAYS: ${ENGINE_WEBHOOK_RETRY_DELAYS:-1s,5s,30s,2m,10m}
+      ENGINE_WEBHOOK_RETENTION_DELIVERED: ${ENGINE_WEBHOOK_RETENTION_DELIVERED:-P7D}
     ports:
       # REST is not exposed publicly: localhost only, for development.
       - "127.0.0.1:${ENGINE_PORT:-8085}:8080"

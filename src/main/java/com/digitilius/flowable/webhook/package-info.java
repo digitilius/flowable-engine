@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * Extension point for webhooks (issue #2): a global FlowableEventListener, HMAC-SHA256 signatures,
- * at-least-once delivery. The package is intentionally empty in the skeleton.
+ * Webhooks to the host application (issue #2): configuration ({@link EngineWebhookProperties}),
+ * a global FlowableEventListener, HMAC-SHA256 signatures, and at-least-once delivery.
  */
 package com.digitilius.flowable.webhook;

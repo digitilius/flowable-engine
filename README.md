@@ -26,7 +26,7 @@ curl -u app:$ENGINE_APP_PASSWORD localhost:8080/dmn-api/dmn-repository/decisions
 - Async job executor inside the service; a single instance in the MVP.
 - Health: `GET /actuator/health` (open for probes), `/actuator/health/liveness`, `/actuator/health/readiness`.
 
-**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, delivery with retries) arrive in step 1.7; see [issue #2](https://github.com/digitilius/flowable-engine/issues/2). For now the `com.digitilius.flowable.webhook` package is empty.
+**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, delivery with retries): configuration is in `engine.webhook.*` (step 1.7, [issue #8](https://github.com/digitilius/flowable-engine/issues/8)); listener and delivery follow in later steps — see [issue #2](https://github.com/digitilius/flowable-engine/issues/2).
 
 ## Running locally
 
@@ -65,6 +65,10 @@ Tests (`./gradlew build`) run on in-memory H2; Docker is not needed.
 | `ENGINE_HISTORY_LEVEL` | `audit` | Flowable history level |
 | `PORT` | `8080` | HTTP port of the service (inside the container) |
 | `ENGINE_PORT` | `8085` | docker compose only: service port on `127.0.0.1` |
+| `ENGINE_WEBHOOK_URL` | empty | POST target for task webhooks (blank = disabled) |
+| `ENGINE_WEBHOOK_SECRET` | empty | HMAC-SHA256 shared secret for outbound webhooks |
+| `ENGINE_WEBHOOK_RETRY_DELAYS` | `1s,5s,30s,2m,10m` | comma-separated pauses between delivery retries |
+| `ENGINE_WEBHOOK_RETENTION_DELIVERED` | `P7D` | ISO-8601 duration to retain delivered webhook events |
 
 ## Accounts and access
 
