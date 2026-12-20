@@ -48,7 +48,7 @@ docker compose up -d --build
 curl localhost:8085/actuator/health
 ```
 
-Тесты (`./gradlew build`) идут на H2 в памяти, Docker не нужен.
+Тесты (`./gradlew build`) идут на H2 в памяти, Docker не нужен. Полноценный E2E со стабом «хоста»: [docs/integration-test.ru.md](docs/integration-test.ru.md).
 
 ### Конфигурация (переменные окружения)
 

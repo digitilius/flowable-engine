@@ -149,4 +149,4 @@ Day-to-day worker traffic uses **`APP`** on `/external-job-api`. Inspecting asyn
 
 ## 14. Verification
 
-Endpoints in §5–§12 are covered by automated integration tests in this repository (Flowable 8.0.0, isolated H2).
+Endpoints in §5–§12 are covered by automated integration tests in this repository (Flowable 8.0.0, isolated H2). `HostRestApiTest` uses in-process `@SpringBootTest`; `StubHostEndToEndTest` boots the full application with a JDK stub host (see [integration-test.md](integration-test.md)).

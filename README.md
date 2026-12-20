@@ -54,7 +54,7 @@ docker compose up -d --build
 curl localhost:8085/actuator/health
 ```
 
-Tests (`./gradlew build`) run on in-memory H2; Docker is not needed.
+Tests (`./gradlew build`) run on in-memory H2; Docker is not needed. Full-engine E2E with a stub host: [docs/integration-test.md](docs/integration-test.md).
 
 ### Configuration (environment variables)
 

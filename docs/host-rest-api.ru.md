@@ -149,4 +149,4 @@ Query: **`tenantId`**, `processInstanceBusinessKey`, `processInstanceId`, `varia
 
 ## 14. Проверка
 
-Endpoint’ы из §5–§12 покрыты автоматическими интеграционными тестами в этом репозитории (Flowable 8.0.0, изолированный H2).
+Endpoint’ы из §5–§12 покрыты автоматическими интеграционными тестами в этом репозитории (Flowable 8.0.0, изолированный H2). `HostRestApiTest` — внутрипроцессный `@SpringBootTest`; `StubHostEndToEndTest` поднимает полное приложение со стабом «хоста» на JDK (см. [integration-test.ru.md](integration-test.ru.md)).
