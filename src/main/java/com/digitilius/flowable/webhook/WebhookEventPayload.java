@@ -18,7 +18,7 @@ public record WebhookEventPayload(
         String processInstanceId,
         String businessKey,
         String tenantId,
-        String assignee,
+        @JsonInclude(JsonInclude.Include.ALWAYS) String assignee,
         List<String> candidateUsers,
         List<String> candidateGroups,
         String taskDefinitionKey,

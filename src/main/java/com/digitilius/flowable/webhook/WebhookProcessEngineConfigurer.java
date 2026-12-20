@@ -40,7 +40,7 @@ public class WebhookProcessEngineConfigurer
 
             @Override
             public boolean isFailOnException() {
-                return false;
+                return true;
             }
 
             @Override

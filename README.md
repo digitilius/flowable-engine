@@ -26,7 +26,7 @@ curl -u app:$ENGINE_APP_PASSWORD localhost:8080/dmn-api/dmn-repository/decisions
 - Async job executor inside the service; a single instance in the MVP.
 - Health: `GET /actuator/health` (open for probes), `/actuator/health/liveness`, `/actuator/health/readiness`.
 
-**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, delivery with retries): configuration is in `engine.webhook.*` (step 1.7, [issue #8](https://github.com/digitilius/flowable-engine/issues/8)); listener and delivery follow in later steps — see [issue #2](https://github.com/digitilius/flowable-engine/issues/2).
+**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, at-least-once delivery with retries): task events are written to a transactional outbox (`ENGINE_WEBHOOK_OUTBOX`) in the same database transaction as the task change, then delivered in the background. Configuration is in `engine.webhook.*` (step 1.7).
 
 ## Running locally
 
@@ -65,10 +65,12 @@ Tests (`./gradlew build`) run on in-memory H2; Docker is not needed.
 | `ENGINE_HISTORY_LEVEL` | `audit` | Flowable history level |
 | `PORT` | `8080` | HTTP port of the service (inside the container) |
 | `ENGINE_PORT` | `8085` | docker compose only: service port on `127.0.0.1` |
-| `ENGINE_WEBHOOK_URL` | empty | POST target for task webhooks (blank = disabled) |
+| `ENGINE_WEBHOOK_URL` | empty | POST target for task webhooks (blank = HTTP delivery disabled; events are still stored in the outbox) |
 | `ENGINE_WEBHOOK_SECRET` | empty | HMAC-SHA256 shared secret for outbound webhooks |
 | `ENGINE_WEBHOOK_RETRY_DELAYS` | `1s,5s,30s,2m,10m` | comma-separated pauses between delivery retries |
 | `ENGINE_WEBHOOK_RETENTION_DELIVERED` | `P7D` | ISO-8601 duration to retain delivered webhook events |
+| `ENGINE_WEBHOOK_SENDER_POLL_INTERVAL` | `PT1S` | ISO-8601 duration between background outbox delivery polls |
+| `ENGINE_WEBHOOK_SENDER_REQUEST_TIMEOUT` | `PT10S` | ISO-8601 HTTP connect and per-request timeout for webhook POSTs |
 
 ## Accounts and access
 

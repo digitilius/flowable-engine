@@ -40,6 +40,28 @@ class WebhookEventPayloadSerializerTest {
     }
 
     @Test
+    void includesExplicitNullAssignee() {
+        WebhookEventPayload payload = new WebhookEventPayload(
+                "evt-unclaimed",
+                WebhookEventType.TASK_ASSIGNED,
+                "task-1",
+                "proc",
+                "pi-1",
+                "bk",
+                "tenant",
+                null,
+                List.of(),
+                List.of(),
+                "work",
+                OCCURRED_AT);
+
+        String json = new String(serializer.toUtf8JsonBytes(payload), StandardCharsets.UTF_8);
+
+        assertThat(json).contains("\"assignee\":null");
+        assertThat(json).doesNotContain("\"assignee\":\"");
+    }
+
+    @Test
     void signingUsesExactSerializedBytes() {
         WebhookEventPayload payload = samplePayload();
 
