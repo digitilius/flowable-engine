@@ -26,7 +26,7 @@ curl -u app:$ENGINE_APP_PASSWORD localhost:8080/dmn-api/dmn-repository/decisions
 - Async job executor inside the service; a single instance in the MVP.
 - Health: `GET /actuator/health` (open for probes), `/actuator/health/liveness`, `/actuator/health/readiness`.
 
-**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, at-least-once delivery with retries): task events are written to a transactional outbox (`ENGINE_WEBHOOK_OUTBOX`) in the same database transaction as the task change, then delivered in the background. Configuration is in `engine.webhook.*` (step 1.7).
+**Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, at-least-once delivery with retries): task events are written to a transactional outbox (`ENGINE_WEBHOOK_OUTBOX`) in the same database transaction as the task change, then delivered in the background. Configuration is in `engine.webhook.*` (step 1.7). **Webhook contract** (authoritative format for host implementers): [docs/webhook-contract.md](docs/webhook-contract.md).
 
 ## Running locally
 

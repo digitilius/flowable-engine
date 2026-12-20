@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Bilingual webhook contract for host implementers (`docs/webhook-contract.md`, `docs/webhook-contract.ru.md`).
 - Transactional webhook outbox (`ENGINE_WEBHOOK_OUTBOX`, `ENGINE_WEBHOOK_ATTEMPT_JOURNAL`), Liquibase changelog with `ENGINE_*` history tables, background sender with retries, and retention cleanup for delivered events.
 - Webhook sender settings: `ENGINE_WEBHOOK_SENDER_POLL_INTERVAL` (default `PT1S`), `ENGINE_WEBHOOK_SENDER_REQUEST_TIMEOUT` (default `PT10S`).
 - Webhook HMAC-SHA256 signing helpers (`WebhookHmacSha256Signer`, payload UTF-8 JSON serializer, signing headers factory).
