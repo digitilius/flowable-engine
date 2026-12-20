@@ -33,6 +33,10 @@ public class TaskWebhookEventDispatcher {
         if (!(entity instanceof Task task)) {
             return;
         }
+        // Only BPMN user tasks are webhook events; CMMN human tasks and standalone tasks have no process instance.
+        if (task.getProcessInstanceId() == null || task.getProcessDefinitionId() == null) {
+            return;
+        }
         sink.onEvent(payloadFactory.build(webhookType, task));
     }
 

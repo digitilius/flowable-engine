@@ -191,6 +191,10 @@ class EngineSmokeTest {
         "select count(*) from information_schema.tables where upper(table_name) = 'ACT_RU_EXECUTION'",
         Integer.class);
     assertThat(runtime).isEqualTo(1);
+    Integer webhookOutbox = jdbc.queryForObject(
+        "select count(*) from information_schema.tables where upper(table_name) = 'ENGINE_WEBHOOK_OUTBOX'",
+        Integer.class);
+    assertThat(webhookOutbox).isEqualTo(1);
     assertThat(processEngine.getProcessEngineConfiguration().getHistoryLevel().getKey()).isEqualTo("audit");
   }
 

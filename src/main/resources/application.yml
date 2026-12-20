@@ -1,6 +1,10 @@
 spring:
   application:
     name: flowable-engine
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    database-change-log-table: ENGINE_DATABASECHANGELOG
+    database-change-log-lock-table: ENGINE_DATABASECHANGELOGLOCK
   datasource:
     url: ${ENGINE_DB_URL:jdbc:postgresql://localhost:5437/flowable}
     username: ${ENGINE_DB_USER:flowable}
@@ -45,6 +49,9 @@ engine:
       delays: ${ENGINE_WEBHOOK_RETRY_DELAYS:1s,5s,30s,2m,10m}
     retention:
       delivered: ${ENGINE_WEBHOOK_RETENTION_DELIVERED:P7D}
+    sender:
+      poll-interval: ${ENGINE_WEBHOOK_SENDER_POLL_INTERVAL:PT1S}
+      request-timeout: ${ENGINE_WEBHOOK_SENDER_REQUEST_TIMEOUT:PT10S}
 
 management:
   endpoints:

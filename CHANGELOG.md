@@ -10,10 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Code comments translated to English.
+- Default `WebhookEventSink` is the transactional outbox; the Flowable task webhook listener fails on sink errors (`isFailOnException`).
+- Webhook events are emitted only for BPMN user tasks (tasks without a process instance, e.g. CMMN human tasks, are ignored).
+- Webhook JSON payloads include an explicit `"assignee":null` for unclaimed tasks.
 
 ### Added
 
-- Webhook HMAC-SHA256 signing helpers (`WebhookHmacSha256Signer`, payload UTF-8 JSON serializer, signing headers factory); HTTP delivery is not implemented yet.
+- Transactional webhook outbox (`ENGINE_WEBHOOK_OUTBOX`, `ENGINE_WEBHOOK_ATTEMPT_JOURNAL`), Liquibase changelog with `ENGINE_*` history tables, background sender with retries, and retention cleanup for delivered events.
+- Webhook sender settings: `ENGINE_WEBHOOK_SENDER_POLL_INTERVAL` (default `PT1S`), `ENGINE_WEBHOOK_SENDER_REQUEST_TIMEOUT` (default `PT10S`).
+- Webhook HMAC-SHA256 signing helpers (`WebhookHmacSha256Signer`, payload UTF-8 JSON serializer, signing headers factory).
 - SPDX license headers (`Copyright 2026 Stanislav Makarov and contributors`, `Apache-2.0`) on all source files, checked by Spotless; `NOTICE` file; `LICENSE` and `NOTICE` included in the image at `/app/licenses/`.
 - Bilingual documentation: English `README.md` with the Russian version in `README.ru.md`, and this changelog.
 

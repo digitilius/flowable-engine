@@ -42,6 +42,12 @@ class WebhookConfigurationTest {
         assertThat(properties.retention().delivered()).isEqualTo(Duration.ofDays(7));
     }
 
+    @Test
+    void defaultSenderPollAndTimeout() {
+        assertThat(properties.sender().pollInterval()).isEqualTo(Duration.ofSeconds(1));
+        assertThat(properties.sender().requestTimeout()).isEqualTo(Duration.ofSeconds(10));
+    }
+
     @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
     @ActiveProfiles("test")
     @TestPropertySource(
@@ -49,7 +55,9 @@ class WebhookConfigurationTest {
                 "engine.webhook.url=https://host.example/api/webhooks/flowable",
                 "engine.webhook.secret=dev-only-placeholder",
                 "engine.webhook.retry.delays=10s,20s",
-                "engine.webhook.retention.delivered=PT12H"
+                "engine.webhook.retention.delivered=PT12H",
+                "engine.webhook.sender.poll-interval=PT2S",
+                "engine.webhook.sender.request-timeout=PT15S"
             })
     static class WithOverrides {
 
@@ -64,6 +72,8 @@ class WebhookConfigurationTest {
             assertThat(properties.retry().delays())
                     .isEqualTo(List.of(Duration.ofSeconds(10), Duration.ofSeconds(20)));
             assertThat(properties.retention().delivered()).isEqualTo(Duration.ofHours(12));
+            assertThat(properties.sender().pollInterval()).isEqualTo(Duration.ofSeconds(2));
+            assertThat(properties.sender().requestTimeout()).isEqualTo(Duration.ofSeconds(15));
         }
     }
 

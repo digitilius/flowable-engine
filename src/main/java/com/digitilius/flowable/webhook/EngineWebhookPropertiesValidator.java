@@ -22,6 +22,8 @@ public class EngineWebhookPropertiesValidator {
     }
 
     private void validate() {
+        requirePositive(properties.sender().pollInterval(), "engine.webhook.sender.poll-interval");
+        requirePositive(properties.sender().requestTimeout(), "engine.webhook.sender.request-timeout");
         requirePositive(properties.retention().delivered(), "engine.webhook.retention.delivered");
         for (int i = 0; i < properties.retry().delays().size(); i++) {
             requirePositive(properties.retry().delays().get(i), "engine.webhook.retry.delays[" + i + "]");

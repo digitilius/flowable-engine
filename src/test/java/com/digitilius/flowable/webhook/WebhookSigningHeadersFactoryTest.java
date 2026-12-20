@@ -33,7 +33,8 @@ class WebhookSigningHeadersFactoryTest {
                 "",
                 secret,
                 new EngineWebhookProperties.Retry(List.of(Duration.ofSeconds(1))),
-                new EngineWebhookProperties.Retention(Duration.ofDays(7)));
+                new EngineWebhookProperties.Retention(Duration.ofDays(7)),
+                new EngineWebhookProperties.Sender(Duration.ofSeconds(1), Duration.ofSeconds(10)));
         return new WebhookHmacSha256Signer(properties);
     }
 }

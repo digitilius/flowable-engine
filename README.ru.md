@@ -20,7 +20,7 @@
 - Async job executor внутри сервиса, в MVP один инстанс.
 - Здоровье: `GET /actuator/health` (открыт для проб), `/actuator/health/liveness`, `/actuator/health/readiness`.
 
-**Вебхуки** (события о создании, назначении и завершении задач, HMAC-SHA256, доставка с повторами): конфигурация в `engine.webhook.*` (шаг 1.7, [issue #8](https://github.com/digitilius/flowable-engine/issues/8)); слушатель и доставка — в следующих шагах, см. [issue #2](https://github.com/digitilius/flowable-engine/issues/2).
+**Вебхуки** (события о создании, назначении и завершении задач, HMAC-SHA256, доставка at-least-once с повторами): события сохраняются в транзакционный outbox (`ENGINE_WEBHOOK_OUTBOX`) в одной транзакции с изменением задачи, затем доставляются фоновым отправителем. Конфигурация в `engine.webhook.*` (шаг 1.7).
 
 ## Запуск локально
 
@@ -59,10 +59,12 @@ curl localhost:8085/actuator/health
 | `ENGINE_HISTORY_LEVEL` | `audit` | уровень истории Flowable |
 | `PORT` | `8080` | HTTP-порт сервиса (внутри контейнера) |
 | `ENGINE_PORT` | `8085` | только docker compose: порт сервиса на `127.0.0.1` |
-| `ENGINE_WEBHOOK_URL` | пусто | адрес POST для вебхуков о задачах (пусто = выключено) |
+| `ENGINE_WEBHOOK_URL` | пусто | адрес POST для вебхуков о задачах (пусто = HTTP-доставка выключена; события всё равно пишутся в outbox) |
 | `ENGINE_WEBHOOK_SECRET` | пусто | общий секрет HMAC-SHA256 для исходящих вебхуков |
 | `ENGINE_WEBHOOK_RETRY_DELAYS` | `1s,5s,30s,2m,10m` | паузы между повторами доставки, через запятую |
 | `ENGINE_WEBHOOK_RETENTION_DELIVERED` | `P7D` | ISO-8601: сколько хранить доставленные события вебхуков |
+| `ENGINE_WEBHOOK_SENDER_POLL_INTERVAL` | `PT1S` | ISO-8601: интервал фонового опроса outbox |
+| `ENGINE_WEBHOOK_SENDER_REQUEST_TIMEOUT` | `PT10S` | ISO-8601: таймаут соединения и запроса для POST вебхуков |
 
 ## Учётные записи и доступ
 
