@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="http://digitilius.com/test">
+  <message id="continueRequestMessage" name="continueRequest"/>
+  <process id="hostRestMessage" name="hostRestMessage" isExecutable="true">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="gate"/>
+    <userTask id="gate" flowable:candidateGroups="${officeId}:managers"/>
+    <sequenceFlow id="f2" sourceRef="gate" targetRef="waitMessage"/>
+    <intermediateCatchEvent id="waitMessage">
+      <messageEventDefinition messageRef="continueRequestMessage"/>
+    </intermediateCatchEvent>
+    <sequenceFlow id="f3" sourceRef="waitMessage" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>

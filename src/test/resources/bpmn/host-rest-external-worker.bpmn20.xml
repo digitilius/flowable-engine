@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="http://digitilius.com/test">
+  <process id="hostRestExtWorker" name="hostRestExtWorker" isExecutable="true">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="worker"/>
+    <serviceTask id="worker" flowable:type="external-worker" flowable:topic="hostRestWorker"/>
+    <sequenceFlow id="f2" sourceRef="worker" targetRef="afterWorker"/>
+    <userTask id="afterWorker" flowable:candidateGroups="${officeId}:managers"/>
+    <sequenceFlow id="f3" sourceRef="afterWorker" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>
