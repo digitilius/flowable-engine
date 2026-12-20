@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Changed
 
 - Code comments translated to English.
@@ -39,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Russian README and Apache-2.0 `LICENSE`.
 - Smoke tests on in-memory H2.
 
-[Unreleased]: https://github.com/digitilius/flowable-engine/compare/main...HEAD
+[Unreleased]: https://github.com/digitilius/flowable-engine/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/digitilius/flowable-engine/compare/dfd4754...f728de5
 [0.1.0]: https://github.com/digitilius/flowable-engine/commit/dfd4754
 
