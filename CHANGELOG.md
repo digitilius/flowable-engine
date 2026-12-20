@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Webhook HMAC-SHA256 signing helpers (`WebhookHmacSha256Signer`, payload UTF-8 JSON serializer, signing headers factory); HTTP delivery is not implemented yet.
 - SPDX license headers (`Copyright 2026 Stanislav Makarov and contributors`, `Apache-2.0`) on all source files, checked by Spotless; `NOTICE` file; `LICENSE` and `NOTICE` included in the image at `/app/licenses/`.
 - Bilingual documentation: English `README.md` with the Russian version in `README.ru.md`, and this changelog.
 
