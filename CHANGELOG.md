@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Bilingual host REST integration docs (`docs/host-rest-api.md`, `docs/host-rest-api.ru.md`).
+- `HostRestApiTest`: external-job auth, management ADMIN-only, brief acceptance checks 1, 4, and 7 over REST, plus message correlation and history/instance queries.
 - Bilingual webhook contract for host implementers (`docs/webhook-contract.md`, `docs/webhook-contract.ru.md`).
 - Transactional webhook outbox (`ENGINE_WEBHOOK_OUTBOX`, `ENGINE_WEBHOOK_ATTEMPT_JOURNAL`), Liquibase changelog with `ENGINE_*` history tables, background sender with retries, and retention cleanup for delivered events.
 - Webhook sender settings: `ENGINE_WEBHOOK_SENDER_POLL_INTERVAL` (default `PT1S`), `ENGINE_WEBHOOK_SENDER_REQUEST_TIMEOUT` (default `PT10S`).

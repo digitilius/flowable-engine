@@ -28,6 +28,8 @@ curl -u app:$ENGINE_APP_PASSWORD localhost:8080/dmn-api/dmn-repository/decisions
 
 **Webhooks** (events about task creation, assignment and completion, HMAC-SHA256, at-least-once delivery with retries): task events are written to a transactional outbox (`ENGINE_WEBHOOK_OUTBOX`) in the same database transaction as the task change, then delivered in the background. Configuration is in `engine.webhook.*` (step 1.7). **Webhook contract** (authoritative format for host implementers): [docs/webhook-contract.md](docs/webhook-contract.md).
 
+**Host REST API** (how the host calls Flowable REST; authoritative paths and auth): [docs/host-rest-api.md](docs/host-rest-api.md).
+
 ## Running locally
 
 Java 21 and Docker are required.

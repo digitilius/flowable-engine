@@ -22,6 +22,8 @@
 
 **Вебхуки** (события о создании, назначении и завершении задач, HMAC-SHA256, доставка at-least-once с повторами): события сохраняются в транзакционный outbox (`ENGINE_WEBHOOK_OUTBOX`) в одной транзакции с изменением задачи, затем доставляются фоновым отправителем. Конфигурация в `engine.webhook.*` (шаг 1.7). **Контракт вебхуков** (нормативный формат для реализации на хосте): [docs/webhook-contract.ru.md](docs/webhook-contract.ru.md).
 
+**REST для хоста** (как хост вызывает штатный REST Flowable): [docs/host-rest-api.ru.md](docs/host-rest-api.ru.md).
+
 ## Запуск локально
 
 Нужны Java 21 и Docker.

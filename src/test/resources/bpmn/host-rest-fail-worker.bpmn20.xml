@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="http://digitilius.com/test">
+  <process id="hostRestFailWorker" name="hostRestFailWorker" isExecutable="true">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="worker"/>
+    <serviceTask id="worker" flowable:type="external-worker" flowable:topic="hostRestFailWorker"/>
+    <sequenceFlow id="f2" sourceRef="worker" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>
