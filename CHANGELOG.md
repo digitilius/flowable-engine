@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `StubHostEndToEndTest` (full Spring Boot boot, file H2, JDK stub host) and bilingual `docs/integration-test.md` / `docs/integration-test.ru.md` (brief §6 engine scenarios).
 - Bilingual host REST integration docs (`docs/host-rest-api.md`, `docs/host-rest-api.ru.md`).
 - `HostRestApiTest`: external-job auth, management ADMIN-only, brief acceptance checks 1, 4, and 7 over REST, plus message correlation and history/instance queries.
 - Bilingual webhook contract for host implementers (`docs/webhook-contract.md`, `docs/webhook-contract.ru.md`).
